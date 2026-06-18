@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Pengaturan - KHS UMM Assistant</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', system-ui;
+      background: linear-gradient(135deg, #e3f2fd 0%, #ffffff 100%);
+      padding: 24px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+    h2 {
+      color: #1976d2;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #1a2a3a;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cfe3fc;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+    button {
+      background: linear-gradient(135deg, #1976d2, #42a5f5);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 28px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .status {
+      margin-top: 12px;
+      padding: 8px;
+      border-radius: 8px;
+      background: #e8f5e9;
+      color: #2e7d32;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>⚙️ Pengaturan Akun</h2>
+    <div class="form-group">
+      <label>NIM</label>
+      <input type="text" id="nim" placeholder="Masukkan NIM">
+    </div>
+    <div class="form-group">
+      <label>PIC (Password)</label>
+      <input type="password" id="pic" placeholder="Masukkan PIC">
+    </div>
+    <button id="saveAccount">Simpan Akun</button>
+    <div id="saveStatus" class="status"></div>
+  </div>
+  
+  <div class="card">
+    <h2>🤖 Preferensi Auto Absensi</h2>
+    <div class="form-group">
+      <label>Waktu Absensi Otomatis</label>
+      <select id="autoTime">
+        <option value="7">07:00</option>
+        <option value="8">08:00</option>
+        <option value="9">09:00</option>
+        <option value="10">10:00</option>
+        <option value="11">11:00</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>
+        <input type="checkbox" id="autoEnabled"> Aktifkan Auto Absensi
+      </label>
+    </div>
+  </div>
+  
+  <div class="card">
+    <h2>🔔 Notifikasi</h2>
+    <div class="form-group">
+      <label>
+        <input type="checkbox" id="notifEnabled" checked> Aktifkan Notifikasi Kehadiran Rendah
+      </label>
+    </div>
+  </div>
+  
+  <script src="storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

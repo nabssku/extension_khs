@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>KHS UMM Assistant</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">
+        <span class="logo-icon">☁️</span>
+        <span class="logo-text">KHS Assistant</span>
+      </div>
+      <div class="status-badge" id="statusBadge">🔴 Offline</div>
+    </div>
+
+    <!-- Profile Section -->
+    <div class="profile-section" id="profileSection" style="display: none;">
+      <div class="profile-info">
+        <div class="nama" id="namaDisplay">Memuat...</div>
+        <div class="nim-sem">
+          <span>🆔 <span id="nimDisplay">-</span></span>
+          <span>🎓 Sem: <span id="semesterDisplay">-</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="jadwal">
+        <span class="tab-icon">📅</span>
+        <span>Jadwal</span>
+      </button>
+      <button class="tab-btn" data-tab="kehadiran">
+        <span class="tab-icon">📊</span>
+        <span>Presensi</span>
+      </button>
+      <button class="tab-btn" data-tab="khs">
+        <span class="tab-icon">📈</span>
+        <span>Nilai</span>
+      </button>
+      <button class="tab-btn" data-tab="keuangan">
+        <span class="tab-icon">💰</span>
+        <span>Keuangan</span>
+      </button>
+      <button class="tab-btn" data-tab="settings">
+        <span class="tab-icon">🤖</span>
+        <span>Auto</span>
+      </button>
+    </div>
+
+    <!-- Tab Jadwal -->
+    <div class="tab-content active" id="jadwalTab">
+      <div class="khs-navigation" style="display: flex; gap: 8px; margin-bottom: 12px;">
+        <button class="sub-tab-btn active" data-subtab="jadwalHariIni">Jadwal Hari Ini</button>
+        <button class="sub-tab-btn" data-subtab="jadwalSemesterIni">Jadwal Semester Ini</button>
+      </div>
+
+      <div class="semester-selector">
+        <select id="semesterJadwal">
+          <option value="">Pilih Semester</option>
+        </select>
+        <button id="refreshJadwal" class="btn-refresh-mini" title="Refresh Jadwal">🔄</button>
+      </div>
+      
+      <div id="jadwalHariIniSection" class="sub-tab-content active">
+        <div id="todaySchedule" class="schedule-list" style="max-height: 280px;">
+          <div class="empty-state">
+            <span class="empty-icon">🏖️</span>
+            <p>Tidak ada jadwal hari ini</p>
+          </div>
+        </div>
+      </div>
+      
+      <div id="jadwalSemesterIniSection" class="sub-tab-content">
+        <div id="allSchedule" class="schedule-list" style="max-height: 280px;">
+          <div class="empty-state">Belum ada data</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Kehadiran -->
+    <div class="tab-content" id="kehadiranTab">
+      <div class="attendance-header" style="margin-bottom: 16px;">
+        <button id="refreshAttendance" class="btn-primary">
+          <span>🔄 Perbarui Kehadiran</span>
+        </button>
+      </div>
+      <div id="attendanceList" class="attendance-list">
+        <div class="empty-state">
+          <span class="empty-icon">📊</span>
+          <p>Data kehadiran akan muncul di sini</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab KHS / Nilai -->
+    <div class="tab-content" id="khsTab">
+      <div class="khs-navigation" style="display: flex; gap: 8px; margin-bottom: 12px;">
+        <button class="sub-tab-btn active" data-subtab="ips">IP Semester</button>
+        <button class="sub-tab-btn" data-subtab="transkrip">Transkrip</button>
+      </div>
+
+      <div id="ipsSection" class="sub-tab-content active">
+        <div class="semester-selector">
+          <select id="semesterKHS">
+            <option value="">Pilih Semester</option>
+          </select>
+          <button id="refreshKHS" class="btn-refresh-mini">🔄</button>
+        </div>
+        
+        <div id="khsInfo" class="khs-info">
+          <div class="khs-card">
+            <div class="khs-label">IPK</div>
+            <div class="khs-value" id="ipkValue">-</div>
+          </div>
+          <div class="khs-card">
+            <div class="khs-label">IPS</div>
+            <div class="khs-value" id="ipsValue">-</div>
+          </div>
+          <div class="khs-card">
+            <div class="khs-label">SKS</div>
+            <div class="khs-value" id="sksValue">-</div>
+          </div>
+        </div>
+        
+        <div id="khsDetail" class="schedule-list" style="max-height: 180px;"></div>
+      </div>
+
+      <div id="transkripSection" class="sub-tab-content">
+        <div class="khs-summary-mini">
+          <span>SKS Lulus: <b id="sksLulus">-</b></span>
+          <span>SKS Belum: <b id="sksBelum">-</b></span>
+        </div>
+        <div id="transkripList" class="schedule-list" style="max-height: 250px;"></div>
+      </div>
+    </div>
+
+    <!-- Tab Keuangan -->
+    <div class="tab-content" id="keuanganTab">
+      <div class="finance-header">
+        <div class="total-tagihan">Total Semester: <span id="totalSemFinance">-</span></div>
+        <button id="refreshFinance" class="btn-refresh-mini">🔄</button>
+      </div>
+      <div id="financeList" class="finance-list">
+        <div class="empty-state">Belum ada data keuangan</div>
+      </div>
+    </div>
+
+    <!-- Tab Auto Absensi -->
+    <div class="tab-content" id="settingsTab">
+      <div class="settings-group">
+        <div class="setting-item">
+          <div class="setting-info">
+            <span class="setting-title">🤖 Auto Absensi</span>
+            <span class="setting-desc">Absensi otomatis setiap hari</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="autoAbsensiToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-info">
+            <span class="setting-title">⏰ Waktu</span>
+            <span class="setting-desc">Pilih jam eksekusi</span>
+          </div>
+          <select id="autoAbsensiTime" style="flex: 0 0 100px; padding: 4px 8px;">
+            <option value="7">07:00</option>
+            <option value="8" selected>08:00</option>
+            <option value="9">09:00</option>
+            <option value="10">10:00</option>
+            <option value="11">11:00</option>
+          </select>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-info">
+            <span class="setting-title">🔔 Notifikasi</span>
+            <span class="setting-desc">Peringatan jika hadir < 75%</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="notifToggle" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      
+      <button id="openOptions" class="btn-primary" style="background: var(--white); color: var(--primary-blue); border: 1px solid var(--primary-blue); box-shadow: none;">
+        <span>⚙️ Pengaturan Lanjutan</span>
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="last-update-box">
+        <span class="last-update-label">Pembaruan terakhir:</span>
+        <span class="last-update-time" id="lastUpdate">-</span>
+      </div>
+      <button id="forceUpdate" class="btn-update">Update Semua</button>
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+      <div class="loader-content">
+        <div class="spinner"></div>
+        <p>Sinkronisasi Data...</p>
+      </div>
+    </div>
+  </div>
+  <script src="storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
